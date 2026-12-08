@@ -93,7 +93,8 @@
     var el = document.querySelector('[data-reservation-checkin-info]');
     if (!el) return;
     var p = this.getProperty();
-    var usage = (p.usageGuide || '').trim();
+    // ⚠️ usageGuide 뒤에 붙는 채널 문구 블록은 걷어낸다 (base-mapper stripChannelBlocks)
+    var usage = (this.stripChannelBlocks(p.usageGuide) || '').trim();
     var info = (p.checkInOutInfo || '').trim();
     var html = '';
     if (info) {
@@ -118,7 +119,8 @@
   ReservationMapper.prototype.mapUsageGuide = function () {
     var el = document.querySelector('[data-reservation-usage-guide]');
     if (!el) return;
-    var guide = (this.getProperty().usageGuide || '').trim();
+    // ⚠️ usageGuide 뒤에 붙는 채널 문구 블록은 걷어낸다 (base-mapper stripChannelBlocks)
+    var guide = (this.stripChannelBlocks(this.getProperty().usageGuide) || '').trim();
     el.innerHTML = guide ? nl2br(guide) : '';
     el.style.display = guide ? '' : 'none';
   };
@@ -130,7 +132,7 @@
     if (!el) return;
     var p = this.getProperty();
     var guide = (p.reservationGuide || '').trim();
-    if (containsText(p.usageGuide, guide)) guide = '';
+    if (containsText(this.stripChannelBlocks(p.usageGuide), guide)) guide = '';
     el.innerHTML = guide ? nl2br(guide) : '';
     el.style.display = guide ? '' : 'none';
   };

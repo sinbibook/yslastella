@@ -3427,7 +3427,7 @@ header
    customFields.footer.ruralStayMark 가 있을 때만 매퍼가 노출한다(마크업 기본 숨김).
    푸터 메뉴(.ft_link) 아래, 전화번호(.ft_tel) 바로 위 가운데. 간격은 .ft_tel 의 margin-top 과 맞춘다.
    세로형(마크 + 신고번호 박스)이라 폭을 고정(PC 180px / 모바일 160px)하고 높이는 비율에 맡긴다.
-   신고번호가 읽히도록 모바일에서도 160px 아래로 줄이지 않는다. */
+   신고번호가 읽히도록 모바일에서도 160px 아래로 줄이지 않는다. 단 여러 장(최대 3장)은 한 줄에 두고, 칸이 모자라면 매퍼가 장마다 max-width 를 나눠 함께 줄인다. */
 .ft_rural_stay_mark_wrap {
   display: flex;
   justify-content: center;
@@ -5352,8 +5352,12 @@ header
   font-size: 14px;
   line-height: 1.5;
   color: #797979;
+  font-weight: 500;
   padding-top: 2.66em;
   word-break: keep-all;
+}
+.reser-wrap .info_box dd p {
+  font-weight: inherit;
 }
 .reser-wrap .info_box dd + dt {
   padding-top: 100px;
