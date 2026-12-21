@@ -48,8 +48,8 @@
     <div class="scroll-wrap" id="doc" data-scroll-container="">
       <!-- s: container -->
       <div id="container" class="fadeDown" data-scroll="">
-        <!-- s: sub_visual (히어로 — main.html과 동일 구조: svisual 배경 슬라이더) -->
-        <div class="sub_visual visual">
+        <!-- s: sub_visual (히어로 — main.html과 동일 구조: svisual 배경 슬라이더. 1장이면 화살표·페이징 숨김) -->
+        <div class="sub_visual visual tour">
           <div class="visual_box">
             <div class="visual_control">
               <div
@@ -78,17 +78,30 @@
         </div>
         <!-- e: sub_visual -->
 
-        <!-- s: content (about — main.html의 main_about 구조 재사용, 블록마다 반복) -->
+        <div id="snb_wrap">
+          <ul>
+            <!-- ABOUT 서브탭: 정적 (외부풍경=main, 주변관광지=현재, 오시는길=directions) -->
+            <li><a href="main.html">외부풍경</a></li>
+            <li class="active"><a href="nearby-attractions.html">주변관광지</a></li>
+            <li><a href="directions.html">오시는길</a></li>
+          </ul>
+        </div>
+
+        <!-- s: content (원본 travel.html 의 tour_wrap — 흰 카드 2열 + 테이프) -->
         <section id="content" class="sub">
-          <!-- data-* : data-nearby-about-blocks | customFields.pages.nearbyAttractions.sections[0].about[] (블록 동적 생성) -->
-          <div data-nearby-about-blocks>
-            <!--
-              MAPPER: about[] 각 블록마다 .main_about 행 동적 생성 (이미지 좌 / 텍스트 우, main.html 동일)
-                · .fl .img            ← block.images[isSelected][0].url (배경, 없으면 empty placeholder)  [이미지]
-                · .fr .txt .btxt      ← block.title                                                       [타이틀]
-                · .fr .txt .stxt      ← block.description (\n→<br>, 없으면 생략)                           [설명]
-                · .fr .txt .stxt.cap  ← block.images[isSelected][0].description (없으면 생략)              [이미지설명]
-            -->
+          <div class="tour_wrap">
+            <div class="list">
+              <!-- data-* : data-nearby-about-blocks | customFields.pages.nearbyAttractions.sections[0].about[] (카드 동적 생성) -->
+              <ul data-nearby-about-blocks>
+                <!--
+                  MAPPER: about[] 각 블록마다 li 카드 동적 생성
+                    · .img p   ← block.images[isSelected][0].url (배경, 없으면 empty placeholder)  [이미지]
+                    · .btxt    ← block.title (없으면 생략)                                         [타이틀]
+                    · .stxt    ← block.images[isSelected][0].description (없으면 생략)             [이미지설명]
+                    · .ctxt p  ← block.description (\n→<br>, 없으면 생략)                          [설명]
+                -->
+              </ul>
+            </div>
           </div>
 
           <!-- 배경: 디자인 기본 이미지(real_bg) 유지 — closing 이미지 매핑 안 함 (index/main 동일) -->

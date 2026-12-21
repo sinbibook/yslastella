@@ -1,13 +1,14 @@
 (function (global) {
   'use strict';
 
-  // 줄바꿈(\n) → <br>, HTML 이스케이프
+  // 줄바꿈(\n) → <br>, HTML 이스케이프.
+  // 좁은 화면에서는 CSS 가 카드의 <br> 을 숨기므로, 앞뒤 문장이 붙지 않게 줄바꿈 문자를 남긴다.
   function nl2br(text) {
     return String(text)
       .replace(/&/g, '&amp;')
       .replace(/</g, '&lt;')
       .replace(/>/g, '&gt;')
-      .replace(/\n/g, '<br />');
+      .replace(/\n/g, '<br />\n');
   }
 
   function NearbyAttractionsMapper() {
@@ -66,6 +67,8 @@
 
     wrapper.innerHTML = '';
     var list = images.length ? images : [null];
+    var control = document.querySelector('.sub_visual .visual_control');
+    if (control) control.style.display = list.length > 1 ? '' : 'none';
     list.forEach(function (img) {
       var slide = document.createElement('div');
       slide.className = 'swiper-slide';
@@ -82,71 +85,62 @@
     });
   };
 
-  // MAPPER: about[] → [data-nearby-about-blocks] (블록마다 .main_about 행 동적 생성)
-  // 블록 = 이미지(images[0]) + 타이틀(title) + 설명(description) + 이미지설명(images[0].description)
+  // MAPPER: about[] → [data-nearby-about-blocks] (블록마다 원본 .tour_wrap 카드 li 동적 생성)
+  // 블록 = 이미지(images[0]) + 타이틀(title) + 이미지설명(images[0].description) + 설명(description)
   NearbyAttractionsMapper.prototype.mapAboutBlocks = function (section) {
-    var container = document.querySelector('[data-nearby-about-blocks]');
-    if (!container) return;
-    var about = section.about || [];
+    var list = document.querySelector('[data-nearby-about-blocks]');
+    if (!list) return;
     var self = this;
 
-    container.innerHTML = '';
-    about.forEach(function (block) {
-      var images = self.getSelectedImages(block.images || []);
-      var img0 = images[0];
+    function scrollEl(tag, className) {
+      var el = document.createElement(tag);
+      el.className = className;
+      el.setAttribute('data-scroll', '');
+      return el;
+    }
 
-      var wrap = document.createElement('div');
-      wrap.className = 'main_about';
+    list.innerHTML = '';
+    (section.about || []).forEach(function (block) {
+      var img0 = self.getSelectedImages(block.images || [])[0];
 
-      var cont = document.createElement('div');
-      cont.className = 'cont';
+      var li = scrollEl('li', 'fadeUp');
+      var vc = document.createElement('div');
+      vc.className = 'vc';
 
-      // 좌측 이미지
-      var fl = document.createElement('div');
-      fl.className = 'fl';
-      var img = document.createElement('div');
-      img.className = 'img fadeRight';
-      img.setAttribute('data-scroll', '');
+      var imgBox = document.createElement('div');
+      imgBox.className = 'img';
+      var img = scrollEl('p', 'scaleAni');
       if (img0 && img0.url) {
-        img.style.backgroundImage = 'url(' + img0.url + ')';
+        img.style.background = 'url("' + img0.url + '") no-repeat center center';
+        img.style.backgroundSize = 'cover';
       } else {
         ImageHelpers.applyBackgroundPlaceholder(img);
       }
-      fl.appendChild(img);
+      imgBox.appendChild(img);
+      vc.appendChild(imgBox);
 
-      // 우측 텍스트
-      var fr = document.createElement('div');
-      fr.className = 'fr';
       var txt = document.createElement('div');
       txt.className = 'txt';
-
-      var title = document.createElement('p');
-      title.className = 'btxt fadeUp';
-      title.setAttribute('data-scroll', '');
-      title.textContent = block.title || '';
-      txt.appendChild(title);
-
-      if (block.description) {
-        var desc = document.createElement('p');
-        desc.className = 'stxt mg60t fadeUp';
-        desc.setAttribute('data-scroll', '');
-        desc.innerHTML = nl2br(block.description);
-        txt.appendChild(desc);
+      if (block.title) {
+        var title = scrollEl('p', 'btxt fadeUp');
+        title.textContent = block.title;
+        txt.appendChild(title);
       }
-
       if (img0 && img0.description) {
-        var cap = document.createElement('p');
-        cap.className = 'stxt cap mg40t fadeUp';
-        cap.setAttribute('data-scroll', '');
+        var cap = scrollEl('p', 'stxt fadeUp');
         cap.textContent = img0.description;
         txt.appendChild(cap);
       }
-
-      fr.appendChild(txt);
-      cont.appendChild(fl);
-      cont.appendChild(fr);
-      wrap.appendChild(cont);
-      container.appendChild(wrap);
+      if (block.description) {
+        var desc = scrollEl('div', 'ctxt fadeUp');
+        var p = document.createElement('p');
+        p.innerHTML = nl2br(block.description);
+        desc.appendChild(p);
+        txt.appendChild(desc);
+      }
+      vc.appendChild(txt);
+      li.appendChild(vc);
+      list.appendChild(li);
     });
   };
 
