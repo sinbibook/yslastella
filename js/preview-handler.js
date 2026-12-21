@@ -553,6 +553,8 @@ if (typeof window.PreviewHandler === 'undefined') {
         case 'landing':
           if (window.LandingMapper) mapper = new LandingMapper();
           break;
+        case '404': // 매핑할 본문이 없다 — 헤더/푸터만 매핑한다
+          break;
         default:
           return;
       }
@@ -618,6 +620,8 @@ if (typeof window.PreviewHandler === 'undefined') {
       if (path.includes('nearby-attractions.html')) return 'nearbyAttractions';
       if (path.includes('layout-map.html')) return 'layoutMap';
       if (path.includes('landing.html')) return 'landing';
+      // 404 를 index 로 보면 「이미 홈」으로 여겨 미리보기 홈 탭이 안 움직인다
+      if (path.includes('404.html')) return '404';
 
       return 'index';
     }

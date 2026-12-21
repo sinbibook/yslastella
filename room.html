@@ -99,7 +99,7 @@
                       <span>예약하기</span>
                     </a>
                   </div>
-                  <!-- data-* : data-room-thumbs | roomtypes[current] interior 이미지 (li 배경, 2칸) -->
+                  <!-- data-* : data-room-thumbs | 조각컷 상단 오른쪽 2칸 (li 배경) — room-mapper getPieceImages -->
                   <ul data-room-thumbs>
                     <li class="fadeUp" data-scroll=""></li>
                     <li class="fadeUp" data-scroll=""></li>
@@ -107,13 +107,13 @@
                 </div>
                 <div class="fl">
                   <div class="img fadeUp" data-scroll="">
-                    <!-- data-* : data-room-image-main | roomtypes[current] interior 이미지[0] (배경) -->
+                    <!-- data-* : data-room-image-main | 조각컷 상단 반원 (배경) — room-mapper getPieceImages -->
                     <p data-room-image-main></p>
                     <span></span>
                   </div>
                 </div>
                 <div class="mobile">
-                  <!-- data-* : data-room-thumbs-m | roomtypes[current] interior 이미지 (img, 2칸) -->
+                  <!-- data-* : data-room-thumbs-m | 조각컷 상단 오른쪽 2칸 모바일 (img) -->
                   <ul data-room-thumbs-m>
                     <li class="fadeUp" data-scroll=""><img alt="" /></li>
                     <li class="fadeUp" data-scroll=""><img alt="" /></li>
@@ -186,7 +186,7 @@
                   </div>
                 </div>
               </div>
-              <!-- data-* : data-room-gallery | roomtypes[current] 컨셉 및 외경 이미지(roomtype_exterior, isSelected) (각 li의 p배경+img를 순서대로 주입, scaleAni 레이아웃/위치 유지) -->
+              <!-- data-* : data-room-gallery | 조각컷 하단 — 컨셉 및 외경 하단 몫이 5장↑ 5칸 · 3~4장 왼쪽 2 + 와이드 1(.is-3) · 3장 미만 숨김 (room-mapper mapGallery) -->
               <div class="list" data-room-gallery>
                 <div class="fl">
                   <ul>

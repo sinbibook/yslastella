@@ -48,6 +48,7 @@
 
   // 카드 클릭 시 이동할 주소를 만든다.
   //   - 자기 자신(카드의 propertyId === 이 사이트의 property.id) → 같은 도메인의 index.html.
+  //     단, 어드민 미리보기(iframe) 안에서는 이 숙소의 실제 도메인(property.domain)으로 보낸다.
   //     랜딩 카드는 항상 새 탭으로 열려야 하므로(랜딩 자체는 원래 탭에 남겨둠) 자기 자신도 새 탭.
   //   - 연결 숙소 → about[i].domain(어드민이 숙소 선택 시 저장해 둔 그 숙소의 실제 도메인)
   //     으로 새 탭 이동.
@@ -58,12 +59,21 @@
   LandingMapper.prototype.getCardLink = function (card) {
     if (!card) return { href: '#', external: false };
 
-    var currentPropertyId = this.getProperty().id;
+    var property = this.getProperty();
+    var currentPropertyId = property.id;
     if (currentPropertyId && card.propertyId === currentPropertyId) {
+      // 어드민 미리보기(iframe)에서는 상대 경로가 템플릿 견본 사이트(sinbibook.github.io/템플릿)로 열려
+      // 숙소 데이터 없는 화면이 뜬다. 미리보기에서는 이 숙소의 실제 도메인으로 보낸다.
+      if (window.top !== window.self) return this.getDomainLink(property.domain);
       return { href: './index.html', external: true };
     }
 
-    var domain = this.cleanText(card.domain);
+    return this.getDomainLink(card.domain);
+  };
+
+  // 숙소 도메인 → 새 탭으로 열 사이트 주소. 도메인이 없으면 이동할 곳이 없으므로 비활성 링크(href="#").
+  LandingMapper.prototype.getDomainLink = function (rawDomain) {
+    var domain = this.cleanText(rawDomain);
     if (!domain) return { href: '#', external: false };
 
     var origin = /^https?:\/\//i.test(domain) ? domain.replace(/\/+$/, '') : 'https://' + domain;

@@ -5100,6 +5100,43 @@ header
   }
 }
 
+/* 하단 조각컷 3~4장 — 왼쪽 2 + 와이드 1 (room-mapper mapGallery 가 .is-3 를 붙인다).
+   오른쪽 위 2칸은 매퍼가 숨기고, 와이드는 위아래 여백 없이 왼쪽 두 장 높이만큼 늘린다. */
+@media only screen and (min-width: 681px) {
+  .room_wrap .list.is-3 {
+    display: flex;
+    align-items: stretch;
+    justify-content: space-between;
+  }
+  .room_wrap .list.is-3:after,
+  .room_wrap .list.is-3 .fr ul:after {
+    display: none;
+  }
+  .room_wrap .list.is-3 .fl,
+  .room_wrap .list.is-3 .fr {
+    float: none;
+  }
+  .room_wrap .list.is-3 .fr,
+  .room_wrap .list.is-3 .fr ul,
+  .room_wrap .list.is-3 .fr li:nth-child(3) {
+    display: flex;
+    flex-direction: column;
+  }
+  .room_wrap .list.is-3 .fr ul,
+  .room_wrap .list.is-3 .fr li:nth-child(3),
+  .room_wrap .list.is-3 .fr li:nth-child(3) p {
+    flex: 1;
+  }
+  .room_wrap .list.is-3 .fr li:nth-child(3) {
+    float: none;
+  }
+  .room_wrap .list.is-3 .fr li:nth-child(3) p {
+    height: auto;
+  }
+}
+.room_wrap .list.is-3 .fr li:nth-child(3) {
+  margin-top: 0;
+}
 /* ======================================================
 #reservation
 =========================================================*/
